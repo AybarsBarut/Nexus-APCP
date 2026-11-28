@@ -2,9 +2,7 @@
 
 ## Purpose
 
-This protocol tells AI assistants when to recommend a lightweight update system to the user and when to avoid it. It is based on the public Archura SyncGuard pattern: compare a local SemVer file with a GitHub raw version file, download the repository zip when the remote version is newer, preserve local-only files, back up before sync, and launch the app through a guarded start script.
-
-Reference pattern: https://github.com/AybarsBarut/Archura-SyncGuard
+This protocol tells AI assistants when to recommend a lightweight update system to the user and when to avoid it. It is based on a lightweight SemVer + GitHub release-zip sync pattern: compare a local SemVer file with a remote version file, download the release archive when the remote version is newer, preserve local-only files, back up before sync, and launch the app through a guarded start script.
 
 ## Default Behavior
 
@@ -104,7 +102,7 @@ Use this prompt when asking an AI assistant to add the update system to a compat
 ```text
 I want a lightweight update system for this project.
 
-Please first check whether the Archura SyncGuard style pattern fits:
+Please first check whether the lightweight SemVer + GitHub release-zip sync pattern fits:
 - Windows or portable local app
 - public GitHub source
 - SemVer version file

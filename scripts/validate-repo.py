@@ -89,6 +89,24 @@ SECRET_PATTERNS = [
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z\-_]{35}\b")),
 ]
 
+PERSONAL_ATTRIBUTION_RE = re.compile(
+    r"\b(?:\x61ybars|\x61ybars\x62arut|\x62arut|\x34\x72chura|\x61rchura)\b",
+    re.IGNORECASE,
+)
+
+CANONICAL_REPO_URL_RE = re.compile(
+    r"https://(?:raw\.githubusercontent\.com|github\.com)/\x61ybars\x62arut/Nexus-APCP(?:/[^\s)\"'>`#]*)?(?:#[^\s)\"'>`]*)?",
+    re.IGNORECASE,
+)
+
+MOJIBAKE_RE = re.compile(
+    "(?:"
+    "\u00c3\u00bc|\u00c3\u00a7|\u00c3\u00b6|\u00c4\u0178|\u00c4\u00b1|\u00c5\u0178|"
+    "\u00c3\u0153|\u00c3\u2021|\u00c3\u2013|\u00c4\u00b0|\u00c5\u017e|"
+    "\u00e2\u20ac\u201d|\u00e2\u20ac\u201c|\u00e2\u20ac\u2122|\u00e2\u20ac\u0153"
+    ")"
+)
+
 REQUIRED_GITIGNORE_PATTERNS = [
     "PROMPT_READY.txt",
     "PROMPT_READY.tmp",
@@ -510,6 +528,47 @@ def check_secret_patterns():
     return errors
 
 
+def check_no_personal_attribution():
+    errors = []
+    for path in iter_text_files():
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for line_number, line in enumerate(text.splitlines(), start=1):
+            sanitized = CANONICAL_REPO_URL_RE.sub("", line)
+            if PERSONAL_ATTRIBUTION_RE.search(sanitized):
+                errors.append(
+                    f"Personal attribution found: {path.relative_to(ROOT)}:{line_number}"
+                )
+    return errors
+
+
+def check_no_mojibake():
+    errors = []
+    for path in iter_text_files():
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for line_number, line in enumerate(text.splitlines(), start=1):
+            if MOJIBAKE_RE.search(line):
+                errors.append(
+                    f"UTF-8 mojibake found: {path.relative_to(ROOT)}:{line_number}"
+                )
+    return errors
+
+
+def check_skill_bundle():
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "validate_skill.py")],
+        cwd=ROOT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=30,
+    )
+    if result.returncode != 0:
+        return [f"Skill bundle validation failed:\n{result.stdout.strip()}"]
+    return []
+
+
 def check_context_gatherer():
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
@@ -568,11 +627,15 @@ def check_context_gatherer():
                         f"Context gatherer output from {label} missing file: {relative}"
                     )
             if label == "repository root":
-                excluded_marker = (
-                    "=== START OF FILE: WEBSITE_BACKEND_SECURITY_OPTIMIZATION_PROTOCOL.md ==="
-                )
-                if excluded_marker in bundle_text:
-                    errors.append("Default context gatherer included web-only profile file")
+                for excluded in (
+                    "templates/WEBSITE_BACKEND_SECURITY_OPTIMIZATION_PROTOCOL.md",
+                    "rules/DOMAIN_SPECIFIC_GITIGNORE_PROTOCOLS.md",
+                ):
+                    excluded_marker = f"=== START OF FILE: {excluded} ==="
+                    if excluded_marker in bundle_text:
+                        errors.append(
+                            f"Default context gatherer included non-core file: {excluded}"
+                        )
     finally:
         if original_bundle is None:
             bundle.unlink(missing_ok=True)
@@ -597,6 +660,9 @@ CHECKS = [
     ("markdown-links", "Markdown links", check_markdown_links),
     ("emoji-policy", "emoji policy", check_no_emoji),
     ("secret-pattern-scan", "secret pattern scan", check_secret_patterns),
+    ("no-personal-attribution", "no personal attribution", check_no_personal_attribution),
+    ("no-mojibake", "UTF-8 mojibake scan", check_no_mojibake),
+    ("skill-bundle", "Agent Skill bundle", check_skill_bundle),
     ("context-gatherer", "context gatherer", check_context_gatherer),
 ]
 

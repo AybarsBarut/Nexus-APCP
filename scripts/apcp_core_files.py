@@ -20,6 +20,12 @@ BASE_CONTEXT_FILES = [
     "TASK_PROGRESS.yaml",
     "rules/DECISION_LOG_PROTOCOL.md",
     "rules/CONTEXT_OPTIMIZATION.md",
+    "rules/PONYTAIL_LAZY_DEV_PROTOCOL.md",
+    "rules/CAVEMAN_RULES.md",
+    "rules/EMOJI_POLICY.md",
+]
+
+SPECIALIZED_CONTEXT_FILES = [
     "rules/VISUAL_CONTEXT_MERMAID.md",
     "rules/AI_AGENT_SKILLS_PROTOCOL.md",
     "rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md",
@@ -27,10 +33,6 @@ BASE_CONTEXT_FILES = [
     "rules/FILE_STRUCTURE_REFACTOR_PROTOCOL.md",
     "templates/AI_ASSISTANT_PROMPT_TEMPLATES.md",
     "rules/DOMAIN_SPECIFIC_GITIGNORE_PROTOCOLS.md",
-    "rules/PONYTAIL_LAZY_DEV_PROTOCOL.md",
-]
-
-SPECIALIZED_CONTEXT_FILES = [
     "templates/AI_PROJECT_REFERENCE_PROTOCOL.md",
     "rules/WORKSPACE_SPECIFIC_DELIVERY_PROTOCOLS.md",
     "rules/MACP_IMPLEMENTATION_GUIDE.md",
@@ -41,6 +43,7 @@ SPECIALIZED_CONTEXT_FILES = [
     "templates/DISCOVER_ALGORITHM_DESIGN_GUIDE.md",
     "templates/FRONTEND_APPLICATION_DESIGN_PROTOCOL.md",
     "templates/UNIVERSAL_APPLICATION_SECURITY_PROTOCOL.md",
+    "templates/GAME_UNITY_ENGINEERING_PROTOCOL.md",
     "rules/PONYTAIL_REVIEW_PROTOCOL.md",
 ]
 
@@ -67,6 +70,7 @@ PROFILE_FILE_ADDITIONS = {
     ],
     "game": [
         "templates/DISCOVER_ALGORITHM_DESIGN_GUIDE.md",
+        "templates/GAME_UNITY_ENGINEERING_PROTOCOL.md",
         "rules/WORKSPACE_SPECIFIC_DELIVERY_PROTOCOLS.md",
     ],
     "ai-rag": [
@@ -74,16 +78,39 @@ PROFILE_FILE_ADDITIONS = {
         "templates/UNIVERSAL_APPLICATION_SECURITY_PROTOCOL.md",
         "rules/WORKSPACE_SPECIFIC_DELIVERY_PROTOCOLS.md",
     ],
+    "skills": [
+        "rules/AI_AGENT_SKILLS_PROTOCOL.md",
+        "rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md",
+        "rules/CODEGRAPH_INTEGRATION_PROTOCOL.md",
+    ],
+    "security": [
+        "templates/UNIVERSAL_APPLICATION_SECURITY_PROTOCOL.md",
+        "templates/WEBSITE_BACKEND_SECURITY_OPTIMIZATION_PROTOCOL.md",
+        "rules/DOMAIN_SPECIFIC_GITIGNORE_PROTOCOLS.md",
+    ],
+    "design": [
+        "templates/FRONTEND_APPLICATION_DESIGN_PROTOCOL.md",
+        "templates/DEBLOAT_APPLICATION_GUIDE.md",
+        "rules/VISUAL_CONTEXT_MERMAID.md",
+    ],
+    "content": [
+        "rules/VISUAL_CONTEXT_MERMAID.md",
+        "templates/AI_ASSISTANT_PROMPT_TEMPLATES.md",
+    ],
     "full": SPECIALIZED_CONTEXT_FILES,
 }
 
 PROFILE_DESCRIPTIONS = {
-    "core": "Project memory, task state, decisions, AI rules, prompts, and safe publishing.",
+    "core": "Lean project memory, task state, decisions, Ponytail, Caveman, and emoji rules.",
     "web": "Frontend/web work with static-first backend safety, lean app guidance, and delivery gates.",
     "backend-api": "API or service work with application security and delivery gates.",
     "cli": "Command-line or developer-tool projects with delivery and optional updater fit checks.",
     "game": "Game or simulation projects with algorithm/design discovery and delivery gates.",
     "ai-rag": "AI, RAG, or data-assisted applications with discovery, security, and delivery gates.",
+    "skills": "Reusable agent workflows, tool adapter compatibility, and local code-graph guidance.",
+    "security": "Application security baseline, backend hardening, and domain gitignore rules.",
+    "design": "Frontend design rules, lean application debloat guidance, and Mermaid visual context.",
+    "content": "Documentation diagrams and reusable assistant prompt templates.",
     "full": "Every public Nexus-APCP protocol file. Use only when broad context is intentional.",
 }
 
@@ -92,8 +119,12 @@ PROFILE_ALIASES = {
     "api": "backend-api",
     "backend": "backend-api",
     "default": DEFAULT_PROFILE,
+    "docs": "content",
+    "frontend": "design",
     "minimal": DEFAULT_PROFILE,
     "rag": "ai-rag",
+    "sec": "security",
+    "ui": "design",
 }
 
 CONTEXT_PROFILE_FILES = {
@@ -157,6 +188,9 @@ LOCAL_EXCLUDE_PATTERNS = [
 ]
 
 PUBLIC_REQUIRED_FILES = [
+    "SKILL.md",
+    "ATTRIBUTIONS.md",
+    "llms.txt",
     "README.md",
     "CHANGELOG.md",
     "ZERO_SETUP_PROMPT.txt",
@@ -183,6 +217,9 @@ PUBLIC_REQUIRED_FILES = [
     "scripts/apcp-install.py",
     "scripts/apcp-init.py",
     "scripts/validate-repo.py",
+    "scripts/validate_skill.py",
+    "scripts/bootstrap_apcp.py",
+    "scripts/validate_translation.py",
     "scripts/checkpoint.ps1",
     "scripts/install-local-excludes.ps1",
     "scripts/install-local-excludes.sh",

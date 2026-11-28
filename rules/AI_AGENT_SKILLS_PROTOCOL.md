@@ -5,15 +5,20 @@ This protocol adds a model-agnostic skill layer to Nexus-APCP. A skill is a comp
 
 ## Source and Attribution
 
-This document adapts public ideas from Matt Pocock's `skills` repository:
+This document adapts public ideas from open-source Agent Skill collections (see `ATTRIBUTIONS.md` for full MIT license notices), including:
 
-- Source: <https://github.com/mattpocock/skills>
-- Reviewed snapshot: `67bce91c80cd1020a4f068ced32d0281656842ad`
-- Snapshot date: 2026-05-18
-- License: MIT
-- Copyright notice in upstream source: Copyright (c) 2026 Matt Pocock
+- `mattpocock/skills` (<https://github.com/mattpocock/skills>, MIT, synced through 2026-11 patterns)
+- `cloudflare/security-audit-skill`, `zhaoxuya520/reverse-skill`, `Leonxlnx/taste-skill`, `hardikpandya/stop-slop`, `multica-ai/andrej-karpathy-skills` (MIT)
 
-This file is a Nexus-APCP synthesis, not a verbatim mirror. If a project copies original upstream skill text, scripts, or templates substantially, include the upstream MIT license notice with that copied material.
+This file is a Nexus-APCP synthesis, not a verbatim mirror of external asset bundles.
+
+## External Skill Catalog Selection Policy
+
+When drawing from large community catalogs (hundreds or thousands of skills):
+
+1. Never install whole bulk catalogs into an active global skill directory; keep active skill registrations narrow so system prompt context stays fast and accurate.
+2. Inspect every candidate skill's `SKILL.md`, frontmatter hooks, helper scripts, and bundled payloads before enabling it.
+3. Prefer distilling high-leverage domain rules into `Nexus-APCP` progressive-disclosure references over duplicating overlapping skills.
 
 ## Purpose
 
@@ -77,8 +82,20 @@ Use this registry as a model-agnostic equivalent of slash commands. Agents can i
 | `migrate-test-assertions` | User wants to replace unsafe TypeScript test assertions with a safer helper. | Test-only migration plan and verification. |
 | `scaffold-exercises` | User wants structured exercise folders. | Section/exercise directories, stub readmes, linter-compatible layout. |
 | `karpathy-guidelines` | User wants to enforce caution, simplicity, surgical changes, explicit assumptions, and goal-driven execution. | Explicit assumptions, minimal implementation, surgical diff, and verified loop plan. |
-| `skillguard` | User wants to audit security, detect prompt injection, verify skill integrity, block secret leaks, or inspect dependencies and DB configurations. | Deterministic security analysis, skill lockfile verification, Git/agent hooks, SARIF/Markdown security reports. |
+| `security-audit` | User wants trust-boundary vulnerability review (`Guidance` or `Full audit` mode) or security triage. | Source-grounded trust-boundary evidence (`confirmed` vs `needs_validation`) and smallest effective fix. |
+| `defensive-reverse-routing` | User wants authorized defensive binary, mobile, firmware, cloud, SAST, or forensic routing. | Scope lock verification and `Evidence -> Finding -> Path` specialist analysis route. |
 | `how-it-vibed` | User wants post-vibe-coding architecture audit, component rationales, algorithm flowcharts, security hardening, and zero-pollution exposed secret checks. | Direct in-chat tech stack rationale, algorithm breakdown, Mermaid flowchart/sequence diagrams, secret & credential audit, and hardening blueprint without creating files in project directory. |
+| `code-review` | User wants diff review against repo standards and originating spec (`Standards` vs `Spec`). | Parallel two-axis report without cross-axis reranking. |
+| `codebase-design` | User wants deep modules behind small interfaces and clean seams. | Interface/seam evaluation using the deletion test and testability patterns. |
+| `domain-modeling` | User wants consistent project terminology across docs, code, and ADRs. | Compact `CONTEXT.md` / `GLOSSARY.md` updates with banned aliases and resolved ambiguities. |
+| `to-spec` & `to-tickets` | User wants durable specs or dependency-ordered vertical-slice tickets. | Spec contract plus tracer-bullet vertical slices with `Blocked by` edges (or expand-contract for wide refactors). |
+| `wizard` | User needs interactive setup scripts for human-only credentials, consoles, or cutover steps. | Safe step-by-step interactive shell checklist/script for manual actions. |
+| `writing-for-agents` | User is authoring or pruning `SKILL.md`, `AGENTS.md`, or context pointers. | Progressive disclosure, crisp leading words, positive framing, and no-op removal. |
+| `subagent-orchestration` | Task splits into parallel independent work or external model routing. | Intent split, narrow context packs, single-owner shared files, and reactive integration verification. |
+| `design-systems` | User wants anti-slop web/app UI craft, 5-lens accessibility/platform audit, or monochrome industrial profile. | Numerical contrast/target audit (`4.5:1`, `44x44 pt`), rendered browser check, and coherent token plan. |
+| `prose-deslop` & `seo-geo` | User wants natural prose rewriting, AI-tell removal, or GitHub/Web SEO + `llms.txt`. | Factual-preserving rewrite passing the 50-point rubric and GEO/SEO metadata alignment. |
+| `structured-translate` | User wants i18n resource localization (`JSON`, `YAML`, `PO`, `RESX`, `XML`, `.strings`, `CSV/TSV`). | Structure-preserving translation with intact ICU/placeholders validated via `scripts/validate_translation.py`. |
+| `unity-engineering` | User is building or profiling Unity C# gameplay, URP RenderGraph, UI, physics, Addressables, or DOTS/ECS. | Zero-GC hot-path implementation, transactional editor edits, and `.asmdef` modular structure. |
 
 ## Setup Protocol
 

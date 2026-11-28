@@ -397,5 +397,18 @@ Before finishing a frontend task, verify:
 - Keep examples generic and sanitized.
 - Do not include private product strategy, customer data, screenshots, credentials, or unreleased designs.
 - Prefer durable frontend principles over tool hype.
-- Update this protocol when repository frontend standards change.
+---
+
+## 16. Five-Lens Audit, Anti-Slop Craft, and Monochrome Profile
+
+For quantitative UI reviews and non-generic visual systems (also summarized in `references/design-systems.md`):
+
+- **Five-Lens Audit Order**:
+  1. **Accessibility (Critical)**: `>= 4.5:1` normal text contrast, `>= 3:1` large/bold text and UI controls, `44 x 44 pt` mobile / `28 x 28 pt` desktop hit targets, `17 pt` mobile / `13 pt` desktop body defaults, keyboard/screen-reader labels, `prefers-reduced-motion` and opaque fallbacks.
+  2. **Platform Conventions (High)**: native navigation/controls translated to the active framework (SwiftUI, Flutter, React Native, Web, Electron/Tauri).
+  3. **Visual Design & Craft (High/Medium)**: one semantic token system, clear 2-3 tier typography, no generic template defaults.
+  4. **Interaction (Medium)**: immediate loading feedback, inline validation, undo for reversible actions, explicit confirmation for destructive actions.
+  5. **Content & Writing (Medium)**: action-specific labels ("Save changes", not "Submit") and actionable error recovery.
+- **Rendered Verification Gate**: verify the live rendered UI at compact and wide viewports in a real browser/preview pane before claiming UI work is done.
+- **Optional Monochrome Industrial Profile**: when explicitly requested, use monochrome base + a single sparse signal-red accent, 8 px spatial grid, 1 px structural borders, max 3 typographic tiers, and mechanical controls (always paired with non-color state cues).
 

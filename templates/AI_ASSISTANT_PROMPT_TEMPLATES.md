@@ -513,7 +513,7 @@ Context:
 [PASTE: AI_PROJECT_CONTEXT_PROTOCOL.md - Sections 4, 6, 13 only]
 
 Please:
-1. Decide whether the Archura SyncGuard style pattern fits.
+1. Decide whether a lightweight SemVer + GitHub release-zip sync pattern fits.
 2. If it fits, propose the safest implementation plan and required files.
 3. If values are missing, inspect the repository first and propose defaults.
 4. If it does not fit, recommend the correct release/update strategy instead.

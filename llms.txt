@@ -1,0 +1,53 @@
+# Nexus-APCP
+
+> Model-agnostic AI Project Context Protocol and unified progressive-disclosure engineering skill suite. MIT License.
+
+Repository: https://github.com/AybarsBarut/Nexus-APCP
+
+## Quick Start
+
+Install a narrow project context profile:
+
+```bash
+python scripts/apcp-install.py --list-profiles
+python scripts/apcp-install.py --target /path/to/project --profile core
+python scripts/apcp-gather.py --caveman --target generic
+```
+
+Available profiles: `core` (lean ~23 KB default), `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, `content`, and `full`.
+
+Validate the repository and Agent Skill bundle:
+
+```bash
+python scripts/validate-repo.py
+python scripts/validate_skill.py
+python -m unittest discover -s tests
+```
+
+## Core Files
+
+- `SKILL.md`: Unified Agent Skill entrypoint and task router (v4.0.0).
+- `AGENTS.md`: Repository operating rules and file map for AI agents.
+- `AI_PROJECT_CONTEXT_PROTOCOL.md`: Compact project identity starter template.
+- `TASK_PROGRESS.yaml`: Active sprint, task state, checkpoints, and handoff tracker.
+- `rules/AI_MAIN.md`: Execution orchestrator and rule priority.
+- `rules/DECISION_LOG_PROTOCOL.md`: Architecture Decision Record (ADR) convention.
+- `rules/CONTEXT_OPTIMIZATION.md`: Context levels and token-budget strategy.
+- `rules/PONYTAIL_LAZY_DEV_PROTOCOL.md` & `rules/PONYTAIL_REVIEW_PROTOCOL.md`: Decision Ladder, YAGNI, and minimal-code review.
+- `rules/CAVEMAN_RULES.md` & `rules/EMOJI_POLICY.md`: Token-light output and strict zero-emoji policy.
+
+## Reference Skill Modules (`references/`)
+
+- `references/core-execution.md`: Execution gates, context levels, Ponytail ladder, Karpathy surgical diff rules.
+- `references/context-state.md`: Project memory, domain glossary, task state, ADRs, handoffs.
+- `references/engineering-workflows.md`: Diagnose, TDD, two-axis code review, deep-module design, domain modeling, specs/tickets, grilling, prototypes, research, agent docs, git guardrails, pre-commit.
+- `references/orchestration.md`: Intent scoping, subagent delegation, reactive waiting, provider-agnostic LLM bridges.
+- `references/security-audit.md`: Guidance vs Full audit modes, trust-boundary evidence, secret x-ray, zero-pollution reviews.
+- `references/security-reverse-routing.md`: Defensive reverse-engineering authorization gates and Evidence-Finding-Path routing.
+- `references/design-systems.md`: Anti-slop UI craft, 5-lens accessibility/platform audit, monochrome industrial design system.
+- `references/prose-seo-localization.md`: Factual prose rewriting, 50-point deslop rubric, SEO/GEO (`llms.txt`), structured i18n localization (`scripts/validate_translation.py`).
+- `references/gamedev-unity.md`: Unity C# zero-GC invariants, lifecycle, URP RenderGraph, UI Toolkit/uGUI, physics, Addressables, DOTS/ECS.
+- `references/repository-refactor.md`: Safe directory moves and expand-contract wide refactors.
+- `references/product-protocols.md`: Debloat, algorithm discovery, waterfall gates, update fit checks, domain delivery.
+- `references/templates.md`: Durable Spec, Tracer-Bullet Ticket, ADR, Handoff, and Security Finding templates.
+- `references/source-map.md`: Mapping between skill references and full kit files.

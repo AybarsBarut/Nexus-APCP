@@ -24,16 +24,16 @@ Git command rule:
 
 Please adopt the following operational identity:
 1. **Protocol**: CAVEMAN (strict token efficiency, fragment-based prose, full technical depth).
-2. **Orchestrator**: Use `AI_MAIN.md` as your main function and execution flow.
+2. **Orchestrator**: Use `rules/AI_MAIN.md` as your main function and execution flow.
 3. **Tracker**: Use `TASK_PROGRESS.yaml` to track every task, metric, and checkpoint.
 4. **Quality**: PREMIUM (No simulated work, functional production-ready code only).
 
 **INITIAL STEPS:**
-- Read the existing `AI_MAIN.md` and `TASK_PROGRESS.yaml` (if present).
+- Read the existing `rules/AI_MAIN.md` and `TASK_PROGRESS.yaml` (if present).
 - If APCP files are missing, install exact upstream files with the profile-aware installer when the source is available:
   - Fetch or locate `scripts/apcp_core_files.py`, `scripts/apcp-install.py`, and `scripts/apcp-gather.py`.
   - Run `python scripts/apcp-install.py --list-profiles`.
-  - Choose the narrowest matching profile: `core`, `web`, `backend-api`, `cli`, `game`, or `ai-rag`.
+  - Choose the narrowest matching profile: `core`, `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, or `content`.
   - Use `full` only when every public protocol is intentionally needed.
   - Install with `python /path/to/Nexus-APCP/scripts/apcp-install.py --target . --profile core`, replacing `core` with the selected profile.
   - Keep `apcp-profile.json` local/private by default unless a sanitized public template is explicitly approved.

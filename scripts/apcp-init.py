@@ -83,6 +83,28 @@ def prompt_text(question, default=""):
         sys.exit(1)
 
 
+STACK_LABELS = {
+    "python": "Python / Flask / FastAPI",
+    "node": "Node.js / Express / Next.js",
+    "cpp_ue": "C++ / Unreal Engine",
+    "cs_unity": "C# / Unity",
+    "other": "Other",
+}
+
+STACK_PLACEHOLDER = "[Python/JS/C++/Unity/etc]"
+
+
+def apply_stack_to_protocol(target_dir, stack_key):
+    protocol_path = Path(target_dir).expanduser().resolve() / "AI_PROJECT_CONTEXT_PROTOCOL.md"
+    if not protocol_path.is_file():
+        return
+    text = protocol_path.read_text(encoding="utf-8")
+    if STACK_PLACEHOLDER not in text:
+        return
+    label = STACK_LABELS.get(stack_key, stack_key)
+    protocol_path.write_text(text.replace(STACK_PLACEHOLDER, label, 1), encoding="utf-8")
+
+
 def run_wizard():
     print("Welcome to the Nexus-APCP Interactive Setup Wizard!")
     print("This tool will help you initialize your project with the correct AI context profile.\n")
@@ -146,10 +168,12 @@ def run_wizard():
         profile=selected_profile,
         overwrite=overwrite,
         dry_run=False,
-        write_config=True
+        write_config=True,
+        stack=selected_stack,
     )
     
     if result == 0:
+        apply_stack_to_protocol(target_dir, selected_stack)
         print("\nSetup complete! You can now start using your AI assistant with the initialized context.")
     else:
         print("\nSetup failed.")

@@ -1,5 +1,5 @@
 # Universal Application Security Protection Protocol
-## SQL gÃ¼venliÄŸi, veri koruma, kimlik, yetki, tedarik zinciri ve daÄŸÄ±tÄ±m savunmalarÄ± iÃ§in savunma odaklÄ± rehber
+## Defense-oriented guide for SQL safety, data protection, identity, authorization, supply chain, and deployment security
 
 Version: 1.0
 Owner: Project team and AI assistants
@@ -32,7 +32,9 @@ Security is not one library or one firewall. It is a layered system:
 
 ---
 
-## 2. Project Type Matrix | Project type | Main risks | Minimum protection baseline |
+## 2. Project Type Matrix
+
+| Project type | Main risks | Minimum protection baseline |
 | --- | --- | --- |
 | Static site / portfolio | Exposed secrets, unsafe forms, third-party scripts, supply-chain drift | No secrets in frontend, strict form provider/serverless relay, dependency pinning, security headers, minimal analytics |
 | Marketing / landing page | Lead form abuse, spam, script injection, tracking/privacy issues | Server-side form validation, rate limits, CAPTCHA only when needed, consent-aware analytics, CSP |
@@ -47,7 +49,9 @@ Security is not one library or one firewall. It is a layered system:
 | Data dashboard | Overbroad data access, unsafe exports, formula/file injection, privacy leaks | Row-level controls, export sanitization, aggregation rules, data minimization |
 | Internal admin tool | Excessive privileges, weak review, sensitive logs, lateral movement | MFA/SSO, IP/device controls where possible, least privilege roles, mandatory audit logging |
 | Plugin/extension | Overbroad permissions, unsafe content scripts, token leakage | Minimal permissions, isolated storage, explicit domain allowlists, reviewable release package |
-| Serverless/cloud job | Overprivileged IAM, public buckets, secret sprawl, event replay | Least-privilege IAM, private-by-default resources, secret manager, event validation | ---
+| Serverless/cloud job | Overprivileged IAM, public buckets, secret sprawl, event replay | Least-privilege IAM, private-by-default resources, secret manager, event validation |
+
+---
 
 ## 3. Universal Security Lifecycle
 

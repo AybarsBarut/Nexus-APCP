@@ -50,4 +50,4 @@ Progress is tracked in `TASK_PROGRESS.yaml`.
 - **Emoji Policy**: Do NOT use emojis in code, docs, UI, or AI responses unless explicitly approved as a temporary UI placeholder.
 - **Caveman Mode**: When activated, prioritize extreme token efficiency. Use sentence fragments, remove politeness, and skip unnecessary explanations. Provide code directly.
 
-*(Note: See `CONTRIBUTING.md` for full details on these protocols.)*
+*(Note: See `rules/CAVEMAN_RULES.md`, `rules/EMOJI_POLICY.md`, and `CONTRIBUTING.md` for full details on these protocols.)*

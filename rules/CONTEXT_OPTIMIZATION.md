@@ -7,8 +7,8 @@ As a software project grows, the codebase and documentation eventually exceed th
 
 ### Profile Filter
 **Usage**: Before packaging context for a project.
-- **Default**: `core`, loaded from `apcp-profile.json` when present.
-- **Project profiles**: `web`, `backend-api`, `cli`, `game`, `ai-rag`, and `full`.
+- **Default**: `core`, loaded from `apcp-profile.json` when present (kept lean under ~6,000 tokens by isolating heavy reference protocols).
+- **Project profiles**: `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, `content`, and `full`.
 - **Rule**: Use the narrowest profile that matches the project. Add files through `include` only when the current task needs them, and remove unrelated files through `exclude`.
 - **Token Impact**: prevents specialized protocols from entering the model context when they do not match the project.
 

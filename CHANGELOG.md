@@ -6,6 +6,13 @@ Nexus-APCP follows SemVer for public protocol-kit releases. A version in `codeme
 
 ## [Unreleased]
 
+- Placeholder for upcoming changes after v2.0.0.
+
+## [2.0.0] - 2026-11-28
+
+- Unify Nexus-APCP as both a profile-based protocol kit and a progressive-disclosure Agent Skill (`SKILL.md` + 13 `references/` modules + `ATTRIBUTIONS.md` + `llms.txt` + `scripts/validate_skill.py` + `scripts/bootstrap_apcp.py` + `scripts/validate_translation.py`).
+- Synthesize workflows for two-axis code review, deep-module design, tracer-bullet tickets, subagent orchestration, trust-boundary security audits, zero-pollution secret x-rays, defensive reverse-engineering routing, anti-slop UI/5-lens accessibility audits, prose deslop, GEO/SEO, structured localization, and Unity engineering (`templates/GAME_UNITY_ENGINEERING_PROTOCOL.md`).
+- Slim the default `core` profile to 8 lightweight files (~23.3 KB), add `skills`, `security`, `design`, and `content` profiles, create canonical `rules/CAVEMAN_RULES.md` and `rules/EMOJI_POLICY.md`, anonymize repository metadata, and harden `scripts/validate-repo.py` with `no-personal-attribution`, `no-mojibake`, and `skill-bundle` checks.
 - Integrate Ponytail lazy-senior-dev protocol (Decision Ladder, YAGNI enforcement, code review, audit, and debt tracking) from DietrichGebert/ponytail. Adds `rules/PONYTAIL_LAZY_DEV_PROTOCOL.md` and `rules/PONYTAIL_REVIEW_PROTOCOL.md`. Ponytail intensity (`off`/`lite`/`full`/`ultra`) is configurable via `apcp-profile.json`. All AI adapter files updated with Decision Ladder references.
 - Centralize the canonical APCP core file list for gather, validation, and documentation consistency.
 - Add profile-based install and context gathering with `apcp-profile.json`, `scripts/apcp-install.py`, and default narrow `core` context.

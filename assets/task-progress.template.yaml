@@ -1,0 +1,14 @@
+project: PROJECT_NAME
+updated_at: YYYY-MM-DD
+current_sprint: default
+
+tasks:
+  - id: TASK-001
+    title: FIRST_TASK
+    status: TODO
+    priority: medium
+    dependencies: []
+    acceptance_criteria:
+      - Define a verifiable behavior outcome.
+    verification: []
+    notes: ""

@@ -27,6 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILENAMES = ("apcp-profile.json", ".apcp-profile.json")
+VALID_PONYTAIL_MODES = ("off", "lite", "full", "ultra")
 
 
 def fail(message):
@@ -78,7 +79,15 @@ def read_list_field(config, key):
     return [safe_relative_path(item) for item in value]
 
 
-def resolve_context_files(profile=None, config=None):
+def normalize_ponytail_mode(ponytail):
+    mode = (ponytail or "full").strip().lower()
+    if mode not in VALID_PONYTAIL_MODES:
+        valid = ", ".join(VALID_PONYTAIL_MODES)
+        raise ValueError(f"Unknown Ponytail mode: {ponytail}. Valid modes: {valid}")
+    return mode
+
+
+def resolve_context_files(profile=None, config=None, ponytail=None):
     config = config or {}
     selected_profile = normalize_profile(profile or config.get("profile") or DEFAULT_PROFILE)
     files = get_profile_files(selected_profile)
@@ -96,12 +105,14 @@ def resolve_context_files(profile=None, config=None):
 
     files = unique_files([*files, *include_files])
     files = [item for item in files if item not in exclude_files]
-    ponytail_mode = (config.get("ponytail") or "full").strip().lower()
+    ponytail_mode = normalize_ponytail_mode(
+        ponytail if ponytail is not None else config.get("ponytail")
+    )
     if ponytail_mode == "off":
         files = [f for f in files if "PONYTAIL" not in Path(f).name.upper()]
     if not files:
         raise ValueError("Selected APCP profile produced no context files.")
-    return selected_profile, files
+    return selected_profile, ponytail_mode, files
 
 
 def validate_files_exist(root, files):
@@ -132,11 +143,11 @@ def read_context_file(path, caveman_mode):
 
 
 def write_bundle(root, output_file, files, timestamp, caveman_mode, profile, target="generic", ponytail_mode="full"):
-    temp_file = output_file.with_name("PROMPT_READY.tmp")
+    temp_file = output_file.with_name(f"{output_file.name}.tmp")
     with temp_file.open("w", encoding="utf-8", newline="\n") as out:
         out.write("--- APCP CONTEXT PACKAGE ---\n")
         out.write(f"Generated: {timestamp}\n")
-        out.write(f"Project Root: {root}\n")
+        out.write(f"Project: {root.name}\n")
         out.write(f"Profile: {profile}\n")
         out.write(f"Ponytail Mode: {ponytail_mode}\n")
         out.write(f"Included Files: {len(files)}\n")
@@ -152,11 +163,19 @@ def write_bundle(root, output_file, files, timestamp, caveman_mode, profile, tar
             if target == "claude":
                 out.write(f'<file name="{relative}">\n')
                 out.write(content)
-                out.write(f'</file>\n\n')
+                out.write('</file>\n\n')
             elif target == "cursor":
                 out.write(f"### {relative} ###\n")
                 out.write(content)
                 out.write("\n\n")
+            elif target == "codex":
+                out.write(f"## FILE: {relative}\n\n")
+                out.write(content)
+                out.write("\n\n")
+            elif target == "antigravity":
+                out.write(f'<context_file path="{relative}">\n')
+                out.write(content)
+                out.write('</context_file>\n\n')
             else:
                 out.write(f"=== START OF FILE: {relative} ===\n")
                 out.write(content)
@@ -164,7 +183,7 @@ def write_bundle(root, output_file, files, timestamp, caveman_mode, profile, tar
 
         out.write("\n--- INSTRUCTIONS ---\n")
         if caveman_mode:
-            out.write("TALK LIKE CAVEMAN. Follow rules in CAVEMAN_RULES.md.\n")
+            out.write("TALK LIKE CAVEMAN. Follow rules in rules/CAVEMAN_RULES.md.\n")
             out.write("Why use many token when few token do trick?\n")
         else:
             out.write(
@@ -181,6 +200,7 @@ def gather_context(
     config_path=None,
     output_path=None,
     target="generic",
+    ponytail=None,
     root=ROOT,
 ):
     """
@@ -197,12 +217,12 @@ def gather_context(
 
     try:
         config, config_file = load_profile_config(root, config_path)
-        selected_profile, files = resolve_context_files(profile=profile, config=config)
+        selected_profile, ponytail_mode, files = resolve_context_files(
+            profile=profile, config=config, ponytail=ponytail
+        )
         validate_files_exist(root, files)
     except Exception as exc:
         return fail(str(exc))
-
-    ponytail_mode = (config.get("ponytail") or "full").strip().lower()
 
     print(f"Gathering project context at {timestamp}...")
     print(f"Profile: {selected_profile} - {profile_description(selected_profile)}")
@@ -243,9 +263,14 @@ def build_parser():
     )
     parser.add_argument(
         "--target",
-        choices=["claude", "cursor", "codex", "generic"],
+        choices=["claude", "cursor", "codex", "antigravity", "generic"],
         default="generic",
         help="Target AI tool for optimized output formatting.",
+    )
+    parser.add_argument(
+        "--ponytail",
+        choices=list(VALID_PONYTAIL_MODES),
+        help="Override Ponytail mode (off, lite, full, ultra).",
     )
     parser.add_argument(
         "--output",
@@ -272,6 +297,7 @@ def main(argv=None):
         config_path=args.config,
         output_path=args.output,
         target=args.target,
+        ponytail=args.ponytail,
     )
 
 

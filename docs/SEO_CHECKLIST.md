@@ -15,7 +15,7 @@ This checklist keeps GitHub search, README search snippets, package metadata, an
 Use this exact description in GitHub repository settings:
 
 ```text
-AI Project Context Protocol for context engineering, AI-assisted development, local code intelligence, AI tool compatibility, AI agent skills, ADRs, and token-optimized coding workflows.
+AI Project Context Protocol and unified Agent Skill suite for profile-based context engineering, AI-assisted development, security audits, UI/UX reviews, ADRs, and token optimization.
 ```
 
 ## GitHub Topics
@@ -80,4 +80,5 @@ If GitHub rejects SVG upload for social preview, export it as a `1200x630` PNG a
 - Prefer concrete repository file links over generic claims.
 - Keep security guidance visible near setup instructions.
 - Update `dateModified` in `codemeta.json` when SEO-facing metadata changes.
+- Keep root `llms.txt` aligned with `SKILL.md`, available profiles, and primary documentation links for AI citation readiness (GEO/AEO).
 - Do not use `cli-tool`, `python`, or similar packaging-oriented GitHub topics until Nexus-APCP ships a real packaged CLI with entry points, tests, tags, and release artifacts.

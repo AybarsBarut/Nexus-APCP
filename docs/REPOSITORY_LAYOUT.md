@@ -4,10 +4,11 @@ Nexus-APCP utilizes a structured layout to separate core functionality, rules, t
 
 ## Root Files
 
-Root-level Markdown files are limited to essential context and public documentation:
+Root-level Markdown files are limited to essential context, public documentation, and the canonical Agent Skill entrypoint:
+- `SKILL.md` (Unified Agent Skill entrypoint routing to `references/`)
 - `AI_PROJECT_CONTEXT_PROTOCOL.md` (Lightweight session starter)
 - Short AI adapter files (`AGENTS.md`, `CLAUDE.md`, `CURSOR.md`, etc.)
-- Public project documents (`README.md`, `CHANGELOG.md`, `SECURITY.md`, `SUPPORT.md`, `CONTRIBUTING.md`)
+- Public project documents (`README.md`, `CHANGELOG.md`, `ATTRIBUTIONS.md`, `llms.txt`, `SECURITY.md`, `SUPPORT.md`, `CONTRIBUTING.md`)
 
 ## Rules Directory (`rules/`)
 

@@ -33,7 +33,7 @@ AI-assisted software development gets slower when every new model, chat, IDE age
 - **File structure refactors**: existing projects can reorganize folders iteratively while preserving imports, scripts, tests, builds, and runtime entry points.
 - **Website backend security**: static-first backend rules help teams avoid unnecessary SQL/auth/API surface for portfolio, landing, and brochure sites while still supporting secure growth into dynamic features.
 - **User-requested update systems**: update-system fit checks help agents recommend a GitHub SemVer + zip-sync updater only when the project and user request make it appropriate.
-- **Emoji-free output**: `EMOJI_POLICY.md` bans emoji in repository files and AI-generated output, with a user-approved temporary exception only for missing button icons.
+- **Emoji-free output**: `rules/EMOJI_POLICY.md` bans emoji in repository files and AI-generated output, with a user-approved temporary exception only for missing button icons.
 - **Safer publishing**: domain-specific ignore and local-exclude guidance helps prevent secrets, internal maps, customer data, generated context, and downstream APCP operating files from leaking.
 
 ## Core Features
@@ -42,7 +42,7 @@ AI-assisted software development gets slower when every new model, chat, IDE age
 | :--- | :--- |
 | AI Project Context Protocol | Keeps project identity, architecture, workflows, and constraints available to every AI session. |
 | Caveman Compression | Applies bundle whitespace compaction and tells AI assistants to answer with short, high-signal technical language. |
-| Profile-Based Context | Selects `core`, `web`, `backend-api`, `cli`, `game`, `ai-rag`, or `full` so project-irrelevant protocols stay out of the bundle. |
+| Profile-Based Context | Selects `core`, `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, `content`, or `full` so project-irrelevant protocols stay out of the bundle. |
 | ADR-style Decision Log | Records technical intent so agents do not undo settled architecture. |
 | Task Progress YAML | Gives humans and agents a shared source of truth for status, priorities, and checkpoints. |
 | Prompt Templates | Provides ready-to-use prompts for implementation, review, debugging, refactoring, and handoff. |
@@ -76,7 +76,7 @@ python scripts/apcp-install.py --list-profiles
 python scripts/apcp-install.py --target /your/project --profile core
 ```
 
-Available profiles: `core`, `web`, `backend-api`, `cli`, `game`, `ai-rag`, and `full`. The installer skips existing files unless `--overwrite` is passed, and it writes `apcp-profile.json` so the gather script can reuse the same profile without repeating flags. Use `--dry-run` before copying into an existing project.
+Available profiles: `core`, `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, `content`, and `full`. The installer skips existing files unless `--overwrite` is passed, and it writes `apcp-profile.json` so the gather script can reuse the same profile without repeating flags. Use `--dry-run` before copying into an existing project.
 
 The canonical profile and install file inventory lives in [`scripts/apcp_core_files.py`](./scripts/apcp_core_files.py). Repository validation fails if the README, setup guide, gather bundle, installer, local excludes, or validator drift from that source.
 
@@ -139,12 +139,12 @@ python scripts/apcp-gather.py --caveman
 | File | Purpose |
 | :--- | :--- |
 | [`AI_PROJECT_CONTEXT_PROTOCOL.md`](./AI_PROJECT_CONTEXT_PROTOCOL.md) | Main project context template and operating rules. |
-| [`AI_MAIN.md`](./rules/AI_MAIN.md) | Execution orchestrator for AI sessions and workflow gates. |
+| [`rules/AI_MAIN.md`](./rules/AI_MAIN.md) | Execution orchestrator for AI sessions and workflow gates. |
 | [`TASK_PROGRESS.yaml`](./TASK_PROGRESS.yaml) | Task tracking, sprint status, checkpoints, and velocity metrics. |
-| [`DECISION_LOG_PROTOCOL.md`](./rules/DECISION_LOG_PROTOCOL.md) | Architecture decision record protocol for intent preservation. |
-| [`CONTEXT_OPTIMIZATION.md`](./rules/CONTEXT_OPTIMIZATION.md) | Strategies for large codebases, context windows, and token limits. |
-| [`CAVEMAN_RULES.md`](./CONTRIBUTING.md) | Token-efficient communication rules for concise AI output. |
-| [`EMOJI_POLICY.md`](./CONTRIBUTING.md) | Repository-wide and AI-wide ban on emoji usage, with a narrow user-approved temporary button icon exception. |
+| [`rules/DECISION_LOG_PROTOCOL.md`](./rules/DECISION_LOG_PROTOCOL.md) | Architecture decision record protocol for intent preservation. |
+| [`rules/CONTEXT_OPTIMIZATION.md`](./rules/CONTEXT_OPTIMIZATION.md) | Strategies for large codebases, context windows, and token limits. |
+| [`rules/CAVEMAN_RULES.md`](./rules/CAVEMAN_RULES.md) | Token-efficient communication rules for concise AI output. |
+| [`rules/EMOJI_POLICY.md`](./rules/EMOJI_POLICY.md) | Repository-wide and AI-wide ban on emoji usage, with a narrow user-approved temporary button icon exception. |
 | [`VISUAL_CONTEXT_MERMAID.md`](./rules/VISUAL_CONTEXT_MERMAID.md) | README Mermaid flowchart and visual context protocol for architecture, workflow, and state diagrams. |
 | [`AI_AGENT_SKILLS_PROTOCOL.md`](./rules/AI_AGENT_SKILLS_PROTOCOL.md) | Skill-based AI agent workflows adapted from public engineering-skill patterns for diagnosis, TDD, triage, PRDs, handoff, architecture review, and prototyping. |
 | [`AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md`](./rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md) | Safe compatibility protocol for AI tool modes, adapter files, model/tool drift, verification paths, and prompt-source hygiene. |
@@ -161,6 +161,9 @@ python scripts/apcp-gather.py --caveman
 | [`DISCOVER_ALGORITHM_DESIGN_GUIDE.md`](./templates/DISCOVER_ALGORITHM_DESIGN_GUIDE.md) | Optional algorithm and design discovery guide for projects that need deeper problem exploration. |
 | [`FRONTEND_APPLICATION_DESIGN_PROTOCOL.md`](./templates/FRONTEND_APPLICATION_DESIGN_PROTOCOL.md) | Optional frontend application design protocol for UI-heavy web and app projects. |
 | [`UNIVERSAL_APPLICATION_SECURITY_PROTOCOL.md`](./templates/UNIVERSAL_APPLICATION_SECURITY_PROTOCOL.md) | Optional baseline application security protocol for API, web, AI, and service projects. |
+| [`GAME_UNITY_ENGINEERING_PROTOCOL.md`](./templates/GAME_UNITY_ENGINEERING_PROTOCOL.md) | Optional Unity C# gameplay, rendering, UI, physics, Addressables, and DOTS/ECS protocol. |
+| [`SKILL.md`](./SKILL.md) | Unified progressive-disclosure Agent Skill router with 13 `references/` modules and `ATTRIBUTIONS.md`. |
+| [`llms.txt`](./llms.txt) | Machine-friendly repository and skill index for AI citation and discovery (GEO). |
 | [`SETUP_GUIDE.md`](./SETUP_GUIDE.md) | Step-by-step setup instructions. |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Release history and SemVer notes for public protocol-kit versions. |
 | [`docs/RELEASE_PROCESS.md`](./docs/RELEASE_PROCESS.md) | Release checklist, SemVer policy, metadata update rules, and tag guidance. |
@@ -187,7 +190,7 @@ Adapter files such as `CODEX.md`, `CLAUDE.md`, `CURSOR.md`, `GEMINI.md`, and `CO
 9. **Add README visual context** with `VISUAL_CONTEXT_MERMAID.md`: include a safe, high-level Mermaid flowchart in project READMEs for faster human and AI orientation.
 10. **Refactor existing file layouts safely** with `FILE_STRUCTURE_REFACTOR_PROTOCOL.md`: move files iteratively, update references, and prove old code still runs from the new structure.
 11. **Apply profile or task-specific protocols** such as `WORKSPACE_SPECIFIC_DELIVERY_PROTOCOLS.md`, `WEBSITE_BACKEND_SECURITY_OPTIMIZATION_PROTOCOL.md`, `WATERFALL_DEVELOPMENT_PROTOCOL.md`, `UPDATE_SYSTEM_RECOMMENDATION_PROTOCOL.md`, and `DEBLOAT_APPLICATION_GUIDE.md` only when the selected profile or current task needs release gates, backend/API safety, stack contracts, update-system fit checks, lean app defaults, or phase-by-phase verification.
-12. **Enforce output hygiene** with `EMOJI_POLICY.md`: keep docs, code, generated bundles, and AI responses emoji-free.
+12. **Enforce output hygiene** with `rules/EMOJI_POLICY.md`: keep docs, code, generated bundles, and AI responses emoji-free.
 13. **Run compact AI sessions** with Caveman Mode: lower token usage, fewer repeated explanations, and cleaner handoffs.
 
 ## Ideal Use Cases

@@ -62,7 +62,7 @@ Public repository rule:
 
 Profile rule:
 - Inspect the project type before choosing context.
-- Start with `core` unless the project clearly matches `web`, `backend-api`, `cli`, `game`, or `ai-rag`.
+- Start with `core` unless the project clearly matches `web`, `backend-api`, `cli`, `game`, `ai-rag`, `skills`, `security`, `design`, or `content`.
 - Use `full` only when I explicitly ask for every public Nexus-APCP protocol.
 - Keep task-specific protocols inactive unless they match the current project or current request.
 
@@ -92,12 +92,16 @@ Available profiles:
 
 | Profile | Use when |
 | :--- | :--- |
-| `core` | Any project needs project memory, tasks, decisions, token rules, prompts, and safe publishing. |
+| `core` | Any project needs lean project memory, tasks, decisions, Ponytail, Caveman, and emoji rules. |
 | `web` | Frontend or website projects need UI guidance, static-first backend safety, lean app defaults, and delivery gates. |
 | `backend-api` | API or service projects need application security and delivery gates. |
 | `cli` | Command-line or developer-tool projects need delivery guidance and optional updater fit checks. |
 | `game` | Game or simulation projects need algorithm/design discovery and delivery gates. |
 | `ai-rag` | AI, RAG, or data-assisted applications need discovery, security, and delivery gates. |
+| `skills` | Projects need reusable agent workflows, tool adapter compatibility, and local code-graph guidance. |
+| `security` | Projects need baseline application security, backend hardening, and domain gitignore rules. |
+| `design` | UI-heavy projects need frontend design rules, lean app defaults, and Mermaid visual context. |
+| `content` | Documentation or prompt work needs Mermaid visual context and reusable prompt templates. |
 | `full` | Every public protocol file is intentionally needed. |
 
 The installer skips existing files unless `--overwrite` is passed. Use `--dry-run` to preview file operations. It writes `apcp-profile.json` in the target project; `scripts/apcp-gather.py` reads that profile automatically and accepts `--profile` for one-off overrides.
@@ -330,13 +334,13 @@ I'm setting up AI-assisted development for my project: [PROJECT_NAME]
 
 I've created:
 1. **AI_PROJECT_CONTEXT_PROTOCOL.md** - Complete project documentation
-2. **AI_MAIN.md** - AI session orchestration flow
+2. **rules/AI_MAIN.md** - AI session orchestration flow
 3. **TASK_PROGRESS.yaml** - Task tracking file
-4. **DECISION_LOG_PROTOCOL.md** - Decision history protocol
-5. **CONTEXT_OPTIMIZATION.md** and **CAVEMAN_RULES.md** - Token and context rules
-6. **AI_ASSISTANT_PROMPT_TEMPLATES.md** - Prompt templates for different scenarios
-7. **AI_AGENT_SKILLS_PROTOCOL.md** - Reusable skill workflows for repeated agent tasks
-8. **AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md** - Safe AI tool adapter compatibility and prompt-source hygiene
+4. **rules/DECISION_LOG_PROTOCOL.md** - Decision history protocol
+5. **rules/CONTEXT_OPTIMIZATION.md** and **rules/CAVEMAN_RULES.md** - Token and context rules
+6. **templates/AI_ASSISTANT_PROMPT_TEMPLATES.md** - Prompt templates for different scenarios
+7. **rules/AI_AGENT_SKILLS_PROTOCOL.md** - Reusable skill workflows for repeated agent tasks
+8. **rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md** - Safe AI tool adapter compatibility and prompt-source hygiene
 9. **scripts/apcp-gather.py** - Context packaging helper
 
 I'm ready to start working with you as an AI assistant.
@@ -369,12 +373,12 @@ Checklist after completing the setup:
 ```
 APCP Setup Verification:
 □ [ ] AI_PROJECT_CONTEXT_PROTOCOL.md filled with custom project information
-□ [ ] AI_MAIN.md installed for AI session orchestration
+□ [ ] rules/AI_MAIN.md installed for AI session orchestration
 □ [ ] TASK_PROGRESS.yaml created with initial tasks
-□ [ ] DECISION_LOG_PROTOCOL.md, CONTEXT_OPTIMIZATION.md, and CAVEMAN_RULES.md installed
-□ [ ] AI_ASSISTANT_PROMPT_TEMPLATES.md installed at the project root
-□ [ ] AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md installed if the project supports multiple AI coding tools
-□ [ ] CODEGRAPH_INTEGRATION_PROTOCOL.md installed if the project uses local code graph discovery
+□ [ ] rules/DECISION_LOG_PROTOCOL.md, rules/CONTEXT_OPTIMIZATION.md, rules/CAVEMAN_RULES.md, and rules/EMOJI_POLICY.md installed
+□ [ ] templates/AI_ASSISTANT_PROMPT_TEMPLATES.md installed at the templates directory
+□ [ ] rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md installed if the project supports multiple AI coding tools
+□ [ ] rules/CODEGRAPH_INTEGRATION_PROTOCOL.md installed if the project uses local code graph discovery
 □ [ ] apcp-profile.json exists with the selected project profile
 □ [ ] scripts/apcp_core_files.py is installed next to scripts/apcp-gather.py
 □ [ ] scripts/apcp-install.py is available for future profile updates

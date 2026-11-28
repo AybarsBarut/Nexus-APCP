@@ -24,7 +24,7 @@ Result: Synchronized operation of 2-5 AI models
 
 ```bash
 # If not already done, download/copy:
-cp MACP_MULTI_AI_COORDINATION.md /your/project/MACP.md
+cp rules/MACP_IMPLEMENTATION_GUIDE.md /your/project/rules/MACP_IMPLEMENTATION_GUIDE.md
 
 # Add to Git
 git add MACP.md
@@ -993,8 +993,16 @@ MACP is now set up. Your team can:
 
 ---
 
-**Version**: 1.0
-**Created**: 2024-01-15
-**Status**: Ready to Use
+## MODERN SUBAGENT ORCHESTRATION AND MODEL BRIDGES
 
-For support, refer to MACP.md Section 14
+For single-session subagent delegation and provider-agnostic external model routing without manual `.ai_team/` file scaffolding, apply these modern rules (also summarized in `references/orchestration.md`):
+
+1. **Intent scoping**: separate missing details into Mandatory (include by default), Reasonable Assumption (state and proceed), and Optional Scope (never add unrequested).
+2. **Narrow context packs**: send subagents only their goal, target files, interface contracts, writable boundary, checks, and concise output contract; keep shared schemas/manifests single-owner.
+3. **Reactive waiting**: wait for subagent/background task completion notifications instead of polling loops, and always verify combined integration independently.
+4. **Provider-agnostic model bridges**: load API keys from environment variables or user-home config (never hardcoded user paths), mask keys in output, never silently fall back on `401`/`403` auth failures, and treat external model outputs as advisory until locally verified.
+
+---
+
+**Version**: 1.1
+**Status**: Ready to Use

@@ -238,6 +238,119 @@ class ApcpToolTests(unittest.TestCase):
             )
             self.assertEqual(config.get("ponytail"), "full")
 
+    def test_core_profile_is_lean_and_excludes_specialized_guides(self):
+        core_list = core_files.get_profile_files("core")
+        total_bytes = sum((ROOT / rel).stat().st_size for rel in core_list)
+        self.assertLess(total_bytes, 30 * 1024)
+        self.assertNotIn("rules/DOMAIN_SPECIFIC_GITIGNORE_PROTOCOLS.md", core_list)
+        self.assertIn("rules/CAVEMAN_RULES.md", core_list)
+        self.assertIn("rules/EMOJI_POLICY.md", core_list)
+
+    def test_new_profiles_resolve_valid_files(self):
+        for profile in ("skills", "security", "design", "content"):
+            files = core_files.get_profile_files(profile)
+            self.assertTrue(files)
+            for rel in files:
+                self.assertTrue((ROOT / rel).is_file(), rel)
+
+    def test_gather_omits_absolute_path_and_supports_new_targets(self):
+        with temporary_project() as directory:
+            root = Path(directory)
+            self.write_profile_files(root, "core")
+            for target_name, marker in (
+                ("codex", "## FILE: rules/AI_MAIN.md"),
+                ("antigravity", '<context_file path="rules/AI_MAIN.md">'),
+            ):
+                result = self.gather.gather_context(
+                    caveman_mode=True,
+                    target=target_name,
+                    ponytail="off",
+                    root=root,
+                )
+                self.assertEqual(result, 0)
+                bundle = (root / "PROMPT_READY.txt").read_text(encoding="utf-8")
+                self.assertNotIn(str(root), bundle)
+                self.assertIn(f"Project: {root.name}", bundle)
+                self.assertIn("Ponytail Mode: off", bundle)
+                self.assertIn(marker, bundle)
+                self.assertIn("Follow rules in rules/CAVEMAN_RULES.md.", bundle)
+
+    def test_gather_rejects_invalid_ponytail_mode(self):
+        with temporary_project() as directory:
+            root = Path(directory)
+            self.write_profile_files(root, "core")
+            result = self.gather.gather_context(ponytail="invalid", root=root)
+            self.assertEqual(result, 1)
+
+    def test_installer_persists_stack_field(self):
+        with temporary_project() as directory:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS / "apcp-install.py"),
+                    "--target",
+                    directory,
+                    "--profile",
+                    "skills",
+                    "--stack",
+                    "python",
+                ],
+                cwd=ROOT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout)
+            import json
+            config = json.loads(
+                (Path(directory) / "apcp-profile.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(config.get("profile"), "skills")
+            self.assertEqual(config.get("stack"), "python")
+
+    def test_validator_runs_personal_and_mojibake_checks(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPTS / "validate-repo.py"),
+                "--only",
+                "no-personal-attribution",
+                "--only",
+                "no-mojibake",
+                "--only",
+                "skill-bundle",
+            ],
+            cwd=ROOT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_skill_bundle_validator_passes(self):
+        result = subprocess.run(
+            [sys.executable, str(SCRIPTS / "validate_skill.py")],
+            cwd=ROOT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=30,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertIn("references=13", result.stdout)
+
+    def test_game_profile_includes_unity_protocol(self):
+        game_files = core_files.get_profile_files("game")
+        self.assertIn("templates/GAME_UNITY_ENGINEERING_PROTOCOL.md", game_files)
+
 
 if __name__ == "__main__":
     unittest.main()

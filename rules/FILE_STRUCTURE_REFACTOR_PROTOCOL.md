@@ -12,7 +12,7 @@ Use this protocol when a project needs:
 - Iterative restructuring while active development continues.
 - Import, path, asset, test, or build updates after files move.
 
-Do not use this protocol to hide private context, rename security-sensitive material for public release, or move generated prompt bundles into tracked source control. Keep the public/private boundary defined in `AGENTS.md`, `EMOJI_POLICY.md`, and the main project protocol.
+Do not use this protocol to hide private context, rename security-sensitive material for public release, or move generated prompt bundles into tracked source control. Keep the public/private boundary defined in `AGENTS.md`, `rules/EMOJI_POLICY.md`, and the main project protocol.
 
 ## Core Rule
 

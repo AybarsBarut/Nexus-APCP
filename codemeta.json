@@ -2,13 +2,13 @@
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
   "name": "Nexus-APCP",
-  "description": "AI Project Context Protocol for profile-based context engineering, AI-assisted development, local code intelligence, AI tool compatibility, AI agent skills, ADRs, and token-optimized AI coding workflows.",
+  "description": "AI Project Context Protocol and unified Agent Skill suite for profile-based context engineering, AI-assisted development, security audits, UI/UX reviews, ADRs, and token optimization.",
   "codeRepository": "https://github.com/AybarsBarut/Nexus-APCP",
   "issueTracker": "https://github.com/AybarsBarut/Nexus-APCP/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "dateCreated": "2026-05-19",
-  "dateModified": "2026-05-21",
+  "dateModified": "2026-11-28",
   "programmingLanguage": [
     "Markdown",
     "YAML",
@@ -69,15 +69,15 @@
   ],
   "author": [
     {
-      "@type": "Person",
-      "name": "Aybars Barut",
-      "url": "https://github.com/AybarsBarut"
+      "@type": "Organization",
+      "name": "Nexus-APCP Contributors",
+      "url": "https://github.com/AybarsBarut/Nexus-APCP"
     }
   ],
   "maintainer": {
-    "@type": "Person",
-    "name": "Aybars Barut",
-    "url": "https://github.com/AybarsBarut"
+    "@type": "Organization",
+    "name": "Nexus-APCP Contributors",
+    "url": "https://github.com/AybarsBarut/Nexus-APCP"
   },
   "readme": "https://github.com/AybarsBarut/Nexus-APCP#readme",
   "isAccessibleForFree": true

@@ -26,9 +26,20 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT = Path(__file__).resolve().parents[1]
 
 
+VALID_PONYTAIL_MODES = ("off", "lite", "full", "ultra")
+
+
 def fail(message):
     print(f"ERROR: {message}", file=sys.stderr)
     return 1
+
+
+def normalize_ponytail_mode(ponytail):
+    mode = (ponytail or "full").strip().lower()
+    if mode not in VALID_PONYTAIL_MODES:
+        valid = ", ".join(VALID_PONYTAIL_MODES)
+        raise ValueError(f"Unknown Ponytail mode: {ponytail}. Valid modes: {valid}")
+    return mode
 
 
 def copy_file(relative, target_root, overwrite=False, dry_run=False):
@@ -48,7 +59,14 @@ def copy_file(relative, target_root, overwrite=False, dry_run=False):
     return "copied"
 
 
-def write_profile_config(target_root, profile, overwrite=False, dry_run=False):
+def write_profile_config(
+    target_root,
+    profile,
+    overwrite=False,
+    dry_run=False,
+    ponytail="full",
+    stack=None,
+):
     destination = target_root / "apcp-profile.json"
     if destination.exists() and not overwrite:
         print("Skipping existing: apcp-profile.json")
@@ -56,10 +74,12 @@ def write_profile_config(target_root, profile, overwrite=False, dry_run=False):
 
     data = {
         "profile": profile,
-        "ponytail": "full",
+        "ponytail": normalize_ponytail_mode(ponytail),
         "include": [],
         "exclude": [],
     }
+    if stack:
+        data["stack"] = stack.strip()
     print(f"{'Would write' if dry_run else 'Writing'}: apcp-profile.json")
     if not dry_run:
         destination.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
@@ -72,8 +92,15 @@ def install_profile(
     overwrite=False,
     dry_run=False,
     write_config=True,
+    ponytail="full",
+    stack=None,
 ):
-    selected_profile = normalize_profile(profile)
+    try:
+        selected_profile = normalize_profile(profile)
+        ponytail_mode = normalize_ponytail_mode(ponytail)
+    except ValueError as exc:
+        return fail(str(exc))
+
     files = get_install_files(selected_profile)
     target_root = Path(target).expanduser().resolve()
 
@@ -102,6 +129,8 @@ def install_profile(
                 selected_profile,
                 overwrite=overwrite,
                 dry_run=dry_run,
+                ponytail=ponytail_mode,
+                stack=stack,
             )
             copied += result == "copied"
             skipped += result == "skipped"
@@ -138,6 +167,16 @@ def build_parser():
         "--profile",
         default=DEFAULT_PROFILE,
         help="Install profile. Use --list-profiles to see available values.",
+    )
+    parser.add_argument(
+        "--ponytail",
+        choices=list(VALID_PONYTAIL_MODES),
+        default="full",
+        help="Ponytail intensity written to apcp-profile.json (default: full).",
+    )
+    parser.add_argument(
+        "--stack",
+        help="Optional primary tech stack identifier stored in apcp-profile.json.",
     )
     parser.add_argument(
         "--overwrite",
@@ -182,6 +221,8 @@ def main(argv=None):
         overwrite=args.overwrite,
         dry_run=args.dry_run,
         write_config=not args.no_config,
+        ponytail=args.ponytail,
+        stack=args.stack,
     )
 
 

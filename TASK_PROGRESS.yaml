@@ -5,9 +5,9 @@
 project:
   name: "Nexus-APCP"
   status: "MAINTENANCE"
-  version: "1.0.0"
+  version: "2.0.0"
   repository_visibility: "public"
-  last_updated: "2026-07-21 13:28:00 UTC"
+  last_updated: "2026-11-28 13:20:00 UTC"
 
 active_sprint:
   name: "CI reliability and path migration"
@@ -128,6 +128,20 @@ tasks:
     dependencies: ["TASK-REPO-001"]
     notes:
       - "Enforced EMOJI_POLICY.md and zero-repo-pollution principles."
+  - id: "TASK-REPO-008"
+    title: "Unify Nexus-APCP v4.0 Agent Skill, slim core profile, and anonymize metadata"
+    status: "COMPLETED"
+    priority: "HIGH"
+    effort: "1d"
+    assignee: "AI coding assistant"
+    description: "Consolidated multi-domain engineering, orchestration, security, defensive routing, UI design, prose/SEO/i18n, and Unity workflows into SKILL.md and 13 progressive-disclosure references, slimmed the default core profile, fixed broken references and mojibake, anonymized repository metadata, and expanded validation gates."
+    acceptance_criteria:
+      - "Unified SKILL.md, ATTRIBUTIONS.md, llms.txt, and 13 references pass validate_skill.py."
+      - "Default core profile remains under 30 KB with dedicated skills, security, design, content, and game profiles."
+      - "All validation checks including no-personal-attribution, no-mojibake, and skill-bundle pass with zero errors."
+    dependencies: ["TASK-REPO-007"]
+    notes:
+      - "Maintained zero-emoji, zero-personal-attribution, and defensive-only security boundaries."
 
 checkpoints:
   context_loaded: true
@@ -136,12 +150,12 @@ checkpoints:
   user_acceptance: true
 
 metrics:
-  tasks_completed: 7
-  total_tasks: 7
+  tasks_completed: 8
+  total_tasks: 8
   velocity: 1.0
   quality_score: 1.0
 
 handoff:
-  last_session_summary: "Integrated how-it-vibed skill protocol into AI_AGENT_SKILLS_PROTOCOL.md with zero-repo-pollution mandate, secret audits, and Mermaid architectural flowcharts."
-  next_action: "None. All security clarifications completed."
+  last_session_summary: "Unified Nexus-APCP protocol kit and v4.0 Agent Skill bundle with 13 progressive-disclosure references, lean core profile, anonymized metadata, and full validation."
+  next_action: "None. Ready for review and distribution."
   blockers: []
