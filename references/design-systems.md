@@ -45,3 +45,16 @@ Apply only when the project or user explicitly requests a monochrome industrial 
 - **Grid & borders**: 8 px spatial grid, sharp or minimally rounded rectangular containers, 1 px borders (2 px only for active focus/selection).
 - **Typography**: max 3 tiers — grotesque display/body (`Space Grotesk` / `Inter` or existing project sans) and monospace (`JetBrains Mono` / `Space Mono`) for telemetry, timestamps, IDs, and controls. Use dot-matrix styling as a sparse motif, never for long body copy.
 - **Controls & motion**: mechanical switches, segmented progress bars, tick rails, fast 120–200 ms state transitions without elastic bounce. Pair red indicators with shape/label/position for accessibility.
+
+## 4. UI/UX Design Engineering & Library Selection (`ui-design-engineering`)
+
+For full operational UI engineering workflows (**Create**, **Improve**, **Review**), design token systems, responsive/motion standards, and component library decisions, delegate to or pair with the sibling **`ui-design-engineering`** skill:
+
+- **Mandatory Pre-Analysis**: Inspect `package.json`, `components.json`, existing CSS custom properties/tokens, and styling stack before recommending libraries or editing UI code (or run `ui-design-engineering/scripts/audit_ui_project.py`).
+- **Preserve Working Stacks (`pick-ui-library` model)**: Never migrate a working primitive stack (e.g., Radix UI to Base UI) without explicit user request. Avoid adding dependencies when native HTML/CSS suffices.
+- **Tiered Source Authority**:
+  - **Layer 1 (Core Primitives)**: `shadcn/ui` (MIT, supports both Radix UI and Base UI via `components.json`), `Base UI` (`@base-ui/react`, MIT, `render` prop, built-in `Drawer` in v1.3.0+), `Radix UI` (MIT, `asChild`).
+  - **Layer 2 (Single-Purpose Tools — install only on real need)**: `sonner` (toasts, MIT), `cmdk` (command palette, MIT), `NumberFlow` (zero-dep animated numbers for React/Vue/Svelte/Vanilla, MIT). **Advisory**: `vaul` (MIT) is officially unmaintained — preserve if already working, prefer `@base-ui/react/drawer` or Dialog-based Sheet in new projects.
+  - **Layer 3 (Discovery & Visual Catalogs — audit gate required)**: `Beautiful UI` (MIT core, swap commercial `@central-icons-react`), `Magic UI` (MIT free / Pro paid), `Aceternity UI` (Free / Pro paid), `Rare UI` (MIT + Commons Clause + visible `rareui.com` attribution required), `21st.dev` (registry/CLI/MCP, verify per-component license and dependencies).
+- **7 Required Interaction States**: Explicitly implement `hover` (`@media (hover: hover)`), `focus` (`:focus-visible`, never bare `outline-none`), `active`, `loading`, `empty`, `error` (`aria-invalid` + `aria-describedby`), and `success`.
+- **Motion & Cross-Platform**: Animate compositor-only properties (`transform`, `opacity`) in `100–300 ms`, enforce `prefers-reduced-motion`, and adapt tokens/interactions natively for non-React stacks (Vue, Svelte, Vanilla, Unity, SwiftUI, Flutter) rather than forcing React patterns.

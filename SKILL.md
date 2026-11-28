@@ -58,7 +58,7 @@ Read only the listed reference file when the task matches:
 | Multi-agent delegation, intent scoping, subagent contracts, provider-agnostic LLM bridges | [orchestration.md](references/orchestration.md) |
 | Security audit (`Guidance` vs `Full`), trust-boundary evidence, secret x-ray, zero-pollution review, hardening | [security-audit.md](references/security-audit.md) |
 | Defensive reverse engineering, binary/mobile/firmware/cloud/forensic routing, scope locks | [security-reverse-routing.md](references/security-reverse-routing.md) |
-| Web/app UI design, anti-slop craft, 5-lens accessibility/platform audit, monochrome industrial design | [design-systems.md](references/design-systems.md) |
+| Web/app UI design, library selection (`ui-design-engineering`), design tokens, anti-slop craft, 5-lens accessibility/platform audit, monochrome industrial design | [design-systems.md](references/design-systems.md) |
 | Prose rewriting, AI-slop removal, technical SEO/GEO (`llms.txt`), structured i18n localization | [prose-seo-localization.md](references/prose-seo-localization.md) |
 | Unity C# gameplay/editor scripts, URP RenderGraph, UI Toolkit/uGUI, physics, Addressables, DOTS/ECS | [gamedev-unity.md](references/gamedev-unity.md) |
 | File/folder restructuring, expand-contract migrations, path/import safety | [repository-refactor.md](references/repository-refactor.md) |
