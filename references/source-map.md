@@ -18,6 +18,7 @@ This Agent Skill consolidates the Nexus-APCP protocol kit and its integrated wor
 | `rules/FILE_STRUCTURE_REFACTOR_PROTOCOL.md`, `rules/AI_TOOL_ADAPTER_COMPATIBILITY_PROTOCOL.md` | [repository-refactor.md](repository-refactor.md) |
 | `templates/DEBLOAT_APPLICATION_GUIDE.md`, `templates/DISCOVER_ALGORITHM_DESIGN_GUIDE.md`, `templates/WATERFALL_DEVELOPMENT_PROTOCOL.md`, `rules/UPDATE_SYSTEM_RECOMMENDATION_PROTOCOL.md`, `rules/WORKSPACE_SPECIFIC_DELIVERY_PROTOCOLS.md` | [product-protocols.md](product-protocols.md) |
 | `templates/AI_ASSISTANT_PROMPT_TEMPLATES.md` | [templates.md](templates.md) |
+| `skills/shadow-release-updater/` (signed release and auto-update sub-skill) | [shadow-release-updater/SKILL.md](../skills/shadow-release-updater/SKILL.md) |
 
 ## Conversion Principles
 

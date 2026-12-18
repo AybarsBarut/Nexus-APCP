@@ -97,6 +97,7 @@ Starting in **v2.0.0**, the repository ships as a ready-to-install progressive-d
   - [`references/product-protocols.md`](./references/product-protocols.md) -- debloat, algorithm discovery, waterfall gates, updater fit checks, and domain delivery.
   - [`references/templates.md`](./references/templates.md) -- reusable PRD, spec, ticket, ADR, handoff, and security finding templates.
   - [`references/source-map.md`](./references/source-map.md) -- mapping between `references/` modules and full Nexus-APCP kit files.
+- **Bundled sub-skill**: [`skills/shadow-release-updater/`](./skills/shadow-release-updater/SKILL.md) -- signed version control and auto-update: code-free shadow release repos for private projects, ECDSA P-256/SHA-256 release signing, and Windows PowerShell, Android APK, .NET, and Linux/macOS client updaters.
 - **Bundled skill helpers and metadata**: [`scripts/validate_skill.py`](./scripts/validate_skill.py), [`scripts/bootstrap_apcp.py`](./scripts/bootstrap_apcp.py), [`scripts/validate_translation.py`](./scripts/validate_translation.py), [`assets/`](./assets/apcp-profile.example.json), [`llms.txt`](./llms.txt), and [`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md).
 
 Validate the Agent Skill bundle locally at any time:
@@ -210,6 +211,7 @@ python scripts/apcp-gather.py --caveman
 | :--- | :--- |
 | [`SKILL.md`](./SKILL.md) | Unified progressive-disclosure Agent Skill router with 13 `references/` modules. |
 | [`references/source-map.md`](./references/source-map.md) | Index and mapping for the 13 progressive-disclosure skill modules under `references/`. |
+| [`skills/shadow-release-updater/`](./skills/shadow-release-updater/SKILL.md) | Bundled sub-skill for signed version control and auto-update with code-free release repositories. |
 | [`ATTRIBUTIONS.md`](./ATTRIBUTIONS.md) | MIT license notices for synthesized open-source engineering workflows. |
 | [`llms.txt`](./llms.txt) | Machine-friendly repository and skill index for AI citation and discovery (GEO). |
 | [`AI_PROJECT_CONTEXT_PROTOCOL.md`](./AI_PROJECT_CONTEXT_PROTOCOL.md) | Main project context template and operating rules. |

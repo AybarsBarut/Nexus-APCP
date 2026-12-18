@@ -1,0 +1,37 @@
+# Rename this file to .gitignore in the release repo.
+# Update System developed for Nexus-APCP - https://github.com/AybarsBarut/Nexus-APCP
+# A release repo holds docs + manifest only. Binaries go to GitHub Release assets.
+
+# binaries (upload as release assets instead)
+*.exe
+*.msi
+*.zip
+*.apk
+*.aab
+*.AppImage
+*.dmg
+*.tar.gz
+
+# source code must never land here
+*.cs
+*.cpp
+*.cc
+*.c
+*.h
+*.hpp
+*.kt
+*.java
+*.rs
+*.py
+*.js
+*.ts
+*.go
+*.swift
+*.gradle
+*.kts
+*.csproj
+*.sln
+*.uproject
+src/
+Assets/
+Source/

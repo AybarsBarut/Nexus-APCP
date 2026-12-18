@@ -1,6 +1,6 @@
 ---
 name: nexus-apcp
-description: Enforces the Nexus-APCP AI Project Context Protocol and unified engineering skill suite. Use for context engineering, task state, ADRs, minimal safe changes, TDD, bug diagnosis, two-axis code review, deep-module architecture, subagent orchestration, trust-boundary security audits, defensive reverse-engineering routing, UI/UX design systems, prose deslop, SEO/GEO, structured i18n localization, and Unity game engineering.
+description: Enforces the Nexus-APCP AI Project Context Protocol and unified engineering skill suite. Use for context engineering, task state, ADRs, minimal safe changes, TDD, bug diagnosis, two-axis code review, deep-module architecture, subagent orchestration, trust-boundary security audits, defensive reverse-engineering routing, UI/UX design systems, prose deslop, SEO/GEO, structured i18n localization, signed auto-update and release pipelines, and Unity game engineering.
 license: MIT
 compatibility: Works with Agent Skills-compatible coding assistants, IDE agents, and CLI tools. Git, code-graph, and multi-agent tools are optional and used only when available.
 metadata:
@@ -63,6 +63,7 @@ Read only the listed reference file when the task matches:
 | Unity C# gameplay/editor scripts, URP RenderGraph, UI Toolkit/uGUI, physics, Addressables, DOTS/ECS | [gamedev-unity.md](references/gamedev-unity.md) |
 | File/folder restructuring, expand-contract migrations, path/import safety | [repository-refactor.md](references/repository-refactor.md) |
 | Debloat, algorithm discovery, waterfall gates, updater fit checks, domain delivery | [product-protocols.md](references/product-protocols.md) |
+| Version control, signed auto-update implementation, code-free shadow release repo, ECDSA release signing, Windows/Android/Linux client updaters | [shadow-release-updater](skills/shadow-release-updater/SKILL.md) |
 | Reusable PRD, spec, ticket, ADR, handoff, security finding templates | [templates.md](references/templates.md) |
 | Mapping between this skill and full Nexus-APCP kit files | [source-map.md](references/source-map.md) |
 

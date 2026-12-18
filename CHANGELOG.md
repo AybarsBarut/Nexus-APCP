@@ -6,7 +6,7 @@ Nexus-APCP follows SemVer for public protocol-kit releases. A version in `codeme
 
 ## [Unreleased]
 
-- Placeholder for upcoming changes after v2.0.0.
+- Add the `skills/shadow-release-updater/` sub-skill: signed version control and auto-update with code-free shadow release repositories, ECDSA P-256/SHA-256 release signing, and Windows PowerShell, Android APK, .NET, and Linux/macOS client updaters. Routed from `SKILL.md` and `references/product-protocols.md`.
 
 ## [2.0.0] - 2026-11-28
 

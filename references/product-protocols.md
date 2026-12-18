@@ -89,6 +89,8 @@ Use when designing application self-update/version-check behavior.
 - Avoid silent destructive migrations.
 - Make update state observable and testable.
 
+When the user approves an updater, implement it with the bundled [shadow-release-updater](../skills/shadow-release-updater/SKILL.md) sub-skill: signed manifest, code-free release repo, and per-platform clients.
+
 ## Workspace-specific delivery
 
 Adapt delivery to the domain rather than using a single universal “done” checklist.
